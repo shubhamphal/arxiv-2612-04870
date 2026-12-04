@@ -16,6 +16,8 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
+set_option maxSynthPendingDepth 3
+
 namespace Arxiv261204870
 
 open Finset
