@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261204870.index_chain",
+    "Arxiv261204870.isClawFree_of_isKrauszCover",
+    "Arxiv261204870.lineGraph_isKrauszCover",
+    "Arxiv261204870.lineGraph_isClawFree",
+    "Arxiv261204870.bipWitness_basic",
+    "Arxiv261204870.bipWitness_lineGraph_indices",
+    "Arxiv261204870.bipWitness_disproves_quarter",
+    "Arxiv261204870.not_lineGraph_randic_gt_quarter",
+    "Arxiv261204870.isGLB_bipWitness_randicRatio",
+    "Arxiv261204870.krauszCover_modifiedRandic_gt_two_ninths",
+    "Arxiv261204870.lineGraph_indices_gt_two_ninths",
+    "Arxiv261204870.bipCascade_properties",
+    "Arxiv261204870.bipCascade_beats_two_level",
+    "Arxiv261204870.isGLB_lineGraph_ratios_two_ninths",
+    "Arxiv261204870.clawFree_randicRatio_sInf_le_two_ninths",
+    "Arxiv261204870.minDeg_two_lineGraph_modifiedRandic_gt_quarter",
+    "Arxiv261204870.isGLB_minDeg_lineGraph_ratios_quarter",
+    "Arxiv261204870.lineGraph_modifiedRandic_ge_vertex_quarter",
+    "Arxiv261204870.tree_and_unicyclic_lineGraph_gt_quarter",
+    "Arxiv261204870.isGLB_tree_and_unicyclic_ratios_quarter",
+    "Arxiv261204870.counterexample_necessary_conditions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

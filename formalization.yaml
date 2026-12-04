@@ -1,0 +1,381 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2612-04870"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/arxiv_2612_04870.tex resolving Problem 3.6(b) of Aleksandar Ilic
+    (arXiv:2612.04870, 2026) in the negative and determining the exact universal
+    infimum 2 / 9 for edge-normalized Randic, harmonic, and modified Randic
+    indices of line graphs. Constructs the explicit two-level connected simple
+    bipartite family F_{s, k, m} (with F_{500000, 500, 1500} on 1,750,000,000
+    edges satisfying R(L(F)) < |E(F)| / 4 < f(|E(F)|)) and proves its exact
+    two-level infimum sqrt(3) - 3 / 2. Proves via asymmetric incidence
+    discharging and parallel-bundle monotonicity that every finite nonempty
+    simple graph without isolated vertices admitting a Krausz (2, 1)-clique
+    cover (and hence every line graph of a finite connected simple graph or
+    loopless multigraph with at least two edges) satisfies the strict bound
+    (2 / 9) |V(G)| < R'(G) <= H(G) <= R(G), matched by unified (m + 1)-level
+    connected simple bipartite cascades F_{m, B} converging to 2 / 9 with rate
+    1 / (18 (3 * 2^m - 1)) + 2 / sqrt(B) (lowering the claw-free infimum upper
+    bound in Problem 3.6(a) from sqrt(3) - 3 / 2 to 2 / 9). Establishes sharp
+    1 / 4 structural dichotomies for minimum degree delta(F) >= 2 (with infimum
+    1 / 4 for delta(F) >= k for every k >= 2) and for trees and connected
+    unicyclic simple graphs (via R'(L(F)) >= |V(F)| / 4 with equality iff F is
+    isomorphic to P_4), together with necessary conditions delta(F) = 1,
+    |E(F)| >= |V(F)| + 1, and Delta(L(F)) >= 5 on every counterexample.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C09", "05C35", "05C76"]
+
+sources:
+  - title: "The Sharp 2/9 Randic Bound for Line Graphs and Simple Bipartite Counterexamples to the 1/4 Problem"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2612_04870.tex"
+    relationship: "other"
+    note: "Complete negative resolution of Problem 3.6(b) of arXiv:2612.04870 via connected simple bipartite graphs F_{s, k, m} (exact two-level infimum sqrt(3) - 3 / 2), determination of the exact universal infimum 2 / 9 for R, H, and R' across connected simple bipartite line graphs, connected simple line graphs, and Krausz (2, 1)-clique-covered graphs (lowering the claw-free infimum bound in Problem 3.6(a) to 2 / 9), and sharp 1 / 4 minimum-degree and cyclomatic dichotomies, formalized in Lean 4 with a 15-page companion AMS paper (paper/arxiv_2612_04870.tex, paper/arxiv_2612_04870.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "A sharp lower bound for line graphs and counterexamples to two claw-free Randic conjectures"
+    authors:
+      - "Aleksandar Ilic"
+    id: "https://arxiv.org/abs/2612.04870"
+    type: "paper"
+    location: "arXiv:2612.04870 (December 3, 2026)"
+    relationship: "background"
+    note: "Proves R(L(F)) >= H(L(F)) >= R'(L(F)) >= |V(F)| / 2 >= R(F) for delta(F) >= 2, disproves Zhang and Wu's claw-free Randic conjectures via multigraph line graphs with asymptotic infimum sqrt(3) - 3 / 2, and poses Problem 3.6 on inf R(G) / |V(G)| over connected claw-free graphs and whether R(L(F)) > |E(F)| / 4 holds for every connected simple graph F with at least two edges."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Randic index and the diameter of a graph"
+    authors:
+      - "Zdenek Dvorak"
+      - "Bernard Lidicky"
+      - "Riste Skrekovski"
+    id: "https://doi.org/10.1016/j.ejc.2010.12.002"
+    type: "paper"
+    location: "European J. Combin. 32 (2011), no. 3, 434-442"
+    relationship: "background"
+    note: "Introduces the modified Randic index R'(G) = sum_{uv in E(G)} 1 / max(d_G(u), d_G(v))."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Characterization of molecular branching"
+    authors:
+      - "Milan Randic"
+    id: "https://doi.org/10.1021/ja00856a001"
+    type: "paper"
+    location: "J. Amer. Chem. Soc. 97 (1975), no. 23, 6609-6615"
+    relationship: "background"
+    note: "Introduces the Randic branching index R(G) = sum_{uv in E(G)} (d_G(u) d_G(v))^{-1/2}."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Randic index of a line graph"
+    authors:
+      - "Jiangfu Zhang"
+      - "Baoyindureng Wu"
+    id: "https://doi.org/10.3390/axioms11050210"
+    type: "paper"
+    location: "Axioms 11 (2022), no. 5, Paper No. 210"
+    relationship: "background"
+    note: "Proves R(L(F)) > |V(F)| / 4 for connected simple graphs of order at least 3 and formulates the claw-free Randic conjectures R(G) >= f(|V(G)|) and R(G) > |V(G)| / 4."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A lower bound on the modified Randic index of line graphs"
+    authors:
+      - "Zitao Zou"
+      - "Lingping Zhong"
+    id: "https://doi.org/10.1016/j.dam.2023.11.050"
+    type: "paper"
+    location: "Discrete Appl. Math. 345 (2024), 136-140"
+    relationship: "background"
+    note: "Establishes the sharp vertex-order bound R'(L(F)) >= |V(F)| / 4 with equality if and only if F is isomorphic to P_4."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proofs of all 21 exported theorems in namespace Arxiv261204870:
+    the global index chain R'(G) <= H(G) <= R(G) <= |V(G)| / 2 and Krausz
+    (2, 1)-clique-cover and claw-freeness properties of line graphs
+    (index_chain, isClawFree_of_isKrauszCover, lineGraph_isKrauszCover,
+    lineGraph_isClawFree); structure, closed-form line-graph indices, explicit
+    counterexample F_{500000, 500, 1500} refuting Problem 3.6(b) and f(|E|),
+    and exact two-level infimum sqrt(3) - 3 / 2 for F_{s, k, m}
+    (bipWitness_basic, bipWitness_lineGraph_indices,
+    bipWitness_disproves_quarter, not_lineGraph_randic_gt_quarter,
+    isGLB_bipWitness_randicRatio); universal strict lower bounds
+    R'(G) > (2 / 9) |V(G)| for Krausz (2, 1)-clique covers without isolated
+    vertices and (2 / 9) |E(F)| < R'(L(F)) <= H(L(F)) <= R(L(F)) for connected
+    simple graphs with |E(F)| >= 2 (krauszCover_modifiedRandic_gt_two_ninths,
+    lineGraph_indices_gt_two_ninths); quantitative (m + 1)-level bipartite
+    cascade rate bounds, strict separation below 23 / 100 < sqrt(3) - 3 / 2 at
+    (m, B) = (2, 10^6), exact universal IsGLB equal to 2 / 9 for R, H, and R',
+    and the improved 2 / 9 upper bound on the connected claw-free Randic
+    infimum (bipCascade_properties, bipCascade_beats_two_level,
+    isGLB_lineGraph_ratios_two_ninths, clawFree_randicRatio_sInf_le_two_ninths);
+    and sharp 1 / 4 minimum-degree and cyclomatic dichotomies, the P_4 equality
+    characterization for R'(L(F)) >= |V(F)| / 4, and necessary conditions on
+    all counterexamples (minDeg_two_lineGraph_modifiedRandic_gt_quarter,
+    isGLB_minDeg_lineGraph_ratios_quarter,
+    lineGraph_modifiedRandic_ge_vertex_quarter,
+    tree_and_unicyclic_lineGraph_gt_quarter,
+    isGLB_tree_and_unicyclic_ratios_quarter,
+    counterexample_necessary_conditions).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >-
+        Gemini system performing proof construction, Lean 4 formalization
+        against Mathlib, kernel and axiom verification, comparator checking,
+        and AMS paper preparation.
+      scope: >-
+        Two-level simple bipartite counterexample family F_{s, k, m} and
+        sqrt(3) - 3 / 2 barrier, asymmetric 2 / 9 incidence discharging and
+        parallel-bundle monotonicity for Krausz (2, 1)-clique covers, unified
+        single-scale multi-level bipartite cascades F(c, ell, k, m, B), sharp
+        1 / 4 minimum-degree and cyclomatic dichotomies, Lean 4 formalization
+        in Arxiv261204870.lean, and companion exposition
+        paper/arxiv_2612_04870.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified statement fidelity of Randic, harmonic, and modified Randic
+    indices, SimpleGraph.lineGraph, claw-free and Krausz (2, 1)-clique-covered
+    graphs, and Problem 3.6 against arXiv:2612.04870, checked zero-sorry and
+    standard-axiom-only compilation under mathlibStandardSet linters, verified
+    Challenge.lean against Solution.lean with comparator, and checked alignment
+    with paper/arxiv_2612_04870.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Arxiv261204870.lean"
+    description: >-
+      Self-contained definitions and proofs refuting Problem 3.6(b) of
+      arXiv:2612.04870, determining the universal sharp infimum 2 / 9 for
+      Randic, harmonic, and modified Randic indices of line graphs and Krausz
+      (2, 1)-clique covers, improving Problem 3.6(a)'s claw-free infimum upper
+      bound to 2 / 9, and proving the sharp 1 / 4 minimum-degree and cyclomatic
+      dichotomies.
+  - path: "Challenge.lean"
+    description: >-
+      Statement-only challenge module containing all 16 public definitions and
+      abbreviations and all 21 exported theorem signatures for comparator
+      verification.
+  - path: "Solution.lean"
+    description: >-
+      Solution module importing Arxiv261204870 for kernel-level verification
+      against Challenge.lean.
+
+alignment:
+  definitions:
+    - source: "Randic index R(G) (Equation (1))"
+      lean: "Arxiv261204870.randicIndex"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Sum over G.edgeFinset of 1 / sqrt(d_G(u) d_G(v))."
+    - source: "Harmonic index H(G) (Equation (2))"
+      lean: "Arxiv261204870.harmonicIndex"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Sum over G.edgeFinset of 2 / (d_G(u) + d_G(v))."
+    - source: "Modified Randic index R'(G) (Equation (3))"
+      lean: "Arxiv261204870.modifiedRandicIndex"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Sum over G.edgeFinset of 1 / max(d_G(u), d_G(v))."
+    - source: "Zhang-Wu lower-bound function f(n) (Section 1)"
+      lean: "Arxiv261204870.zhangWuBound"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "f(2) = 1 and f(n) = (n - 3) / 4 + 3 / (2 sqrt(2)) for n != 2."
+    - source: "Claw-free graph predicate IsClawFree (Definition 2.1)"
+      lean: "Arxiv261204870.IsClawFree"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "No induced K_{1, 3}: among any three distinct neighbors of a vertex, at least two are adjacent."
+    - source: "Krausz (2, 1)-clique-cover predicate IsKrauszCover (Definition 2.1)"
+      lean: "Arxiv261204870.IsKrauszCover"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Finite family of cliques covering all edges of G with at most two cliques containing any vertex."
+    - source: "Edge-normalized line-graph ratio I(L(F)) / |E(F)|"
+      lean: "Arxiv261204870.lineGraphRatio"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Normalized invariant I(F.lineGraph) / F.edgeFinset.card."
+    - source: "Vertex type of F_{s, k, m} (Construction 3.1, Equation (18))"
+      lean: "Arxiv261204870.BipWitnessVert"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Disjoint union A + B + C + D of cardinality k + s + 2 s m."
+    - source: "Two-level simple bipartite family F_{s, k, m} (Construction 3.1)"
+      lean: "Arxiv261204870.BipWitness"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Complete bipartite core K_{k, s} with m length-2 pendant paths attached to each of the s branch vertices."
+    - source: "Vertex type of unified cascade F(c, ell, k, m, B) (Construction 4.4)"
+      lean: "Arxiv261204870.LayeredBipVert"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Disjoint union of top layer T, intermediate layers V_0, ..., V_m, and optional leaf layer W."
+    - source: "Unified single-scale simple bipartite cascade F(c, ell, k, m, B) (Construction 4.4)"
+      lean: "Arxiv261204870.LayeredBip"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Five-parameter layered simple bipartite graph built from disjoint complete bipartite blocks."
+    - source: "Binary (m + 1)-level simple bipartite cascade F_{m, B} (Construction 4.4)"
+      lean: "Arxiv261204870.BipCascade"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Specialization LayeredBip 2 true 1 m B converging to edge-normalized ratio 2 / 9."
+    - source: "Minimum-degree-k simple bipartite cascade D_{k, m, B} (Construction 4.4)"
+      lean: "Arxiv261204870.MinDegCascade"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Specialization LayeredBip 1 false k m B with minimum degree k converging to edge-normalized ratio 1 / 4."
+    - source: "Four-vertex path graph P_4 (Section 5.2)"
+      lean: "Arxiv261204870.PathFour"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Simple path graph on Fin 4 realizing equality in R'(L(F)) >= |V(F)| / 4."
+    - source: "Subdivided star tree S_k (Section 5.2)"
+      lean: "Arxiv261204870.SubdividedStar"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Tree on 2 k + 1 vertices formed by subdividing each edge of K_{1, k} once."
+    - source: "Unicyclic subdivided star U_k (Section 5.2)"
+      lean: "Arxiv261204870.UnicyclicSubdividedStar"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Connected unicyclic simple graph on 2 k + 1 vertices obtained by joining two subdivision vertices of S_k."
+  statements:
+    - source: "Equation (5) (global index inequality chain)"
+      lean: "Arxiv261204870.index_chain"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "R'(G) <= H(G) <= R(G) <= |V(G)| / 2 for every finite simple graph G."
+    - source: "Lemma 2.2(1) (claw-freeness of Krausz covers)"
+      lean: "Arxiv261204870.isClawFree_of_isKrauszCover"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every simple graph admitting a Krausz (2, 1)-clique cover is claw-free."
+    - source: "Lemma 2.2(2) (Krausz cover of simple line graphs)"
+      lean: "Arxiv261204870.lineGraph_isKrauszCover"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every line graph L(F) of a finite simple graph admits a Krausz (2, 1)-clique cover."
+    - source: "Lemma 2.2(2) (claw-freeness of simple line graphs)"
+      lean: "Arxiv261204870.lineGraph_isClawFree"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every line graph L(F) of a finite simple graph is claw-free."
+    - source: "Proposition 3.2 (structure, order, and size of F_{s, k, m})"
+      lean: "Arxiv261204870.bipWitness_basic"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "For s, k, m >= 1, BipWitness s k m is connected and bipartite with |V| = k + s + 2 s m and |E| = s (k + 2 m)."
+    - source: "Proposition 3.2, Equation (19) (exact line-graph indices of F_{s, k, m})"
+      lean: "Arxiv261204870.bipWitness_lineGraph_indices"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Closed-form formulas for R(L(F_{s, k, m})), H(L(F_{s, k, m})), and R'(L(F_{s, k, m}))."
+    - source: "Theorem 1.1, Equation (7) (explicit simple bipartite counterexample)"
+      lean: "Arxiv261204870.bipWitness_disproves_quarter"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "For F = BipWitness 500000 500 1500, F is connected and bipartite with |E(F)| = 1,750,000,000 and R'(L(F)) <= H(L(F)) <= R(L(F)) < |E(F)| / 4 < f(|E(F)|)."
+    - source: "Theorem 1.1 (negative resolution of Problem 3.6(b) of arXiv:2612.04870)"
+      lean: "Arxiv261204870.not_lineGraph_randic_gt_quarter"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Negation of the universal inequality R(L(F)) > |E(F)| / 4 for finite connected simple graphs F with |E(F)| >= 2."
+    - source: "Theorem 1.1, Equation (8) (exact two-level infimum sqrt(3) - 3 / 2)"
+      lean: "Arxiv261204870.isGLB_bipWitness_randicRatio"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "The greatest lower bound of R(L(F_{s, k, m})) / |E(F_{s, k, m})| over s, k, m >= 1 equals sqrt(3) - 3 / 2."
+    - source: "Theorem 1.2, Equation (9) (universal strict 2 / 9 bound for Krausz covers)"
+      lean: "Arxiv261204870.krauszCover_modifiedRandic_gt_two_ninths"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every finite nonempty isolate-free simple graph with a Krausz (2, 1)-clique cover satisfies R'(G) > (2 / 9) |V(G)|."
+    - source: "Theorem 1.2, Equation (10) (strict 2 / 9 bound for simple line graphs)"
+      lean: "Arxiv261204870.lineGraph_indices_gt_two_ninths"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every finite connected simple graph F with |E(F)| >= 2 satisfies (2 / 9) |E(F)| < R'(L(F)) <= H(L(F)) <= R(L(F))."
+    - source: "Theorem 1.3, Equation (11) (quantitative multi-level bipartite cascade bound)"
+      lean: "Arxiv261204870.bipCascade_properties"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "For m >= 1 and B >= 2, F_{m, B} is connected and bipartite with |E| = (3 * 2^m - 1) B^{2 m + 1} and R(L(F_{m, B})) / |E| < 2 / 9 + 1 / (18 (3 * 2^m - 1)) + 2 / sqrt(B)."
+    - source: "Theorem 1.3, Equation (40) (three-level cascade strictly below sqrt(3) - 3 / 2)"
+      lean: "Arxiv261204870.bipCascade_beats_two_level"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "At (m, B) = (2, 10^6), R(L(F_{2, 10^6})) / |E| < 23 / 100 < sqrt(3) - 3 / 2."
+    - source: "Theorem 1.3, Equation (6) (universal IsGLB equal to 2 / 9 across R, H, R')"
+      lean: "Arxiv261204870.isGLB_lineGraph_ratios_two_ninths"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "IsGLB equals 2 / 9 for each of R, H, and R' over connected simple bipartite line graphs, connected simple line graphs, and connected Krausz (2, 1)-clique-covered graphs."
+    - source: "Theorem 1.3, Equation (12) (improved 2 / 9 upper bound for Problem 3.6(a))"
+      lean: "Arxiv261204870.clawFree_randicRatio_sInf_le_two_ninths"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "The infimum of R(G) / |V(G)| over finite connected claw-free simple graphs with |V(G)| >= 2 is at most 2 / 9 < sqrt(3) - 3 / 2."
+    - source: "Theorem 1.4(1) (strict 1 / 4 lower bound for minimum degree at least 2)"
+      lean: "Arxiv261204870.minDeg_two_lineGraph_modifiedRandic_gt_quarter"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every finite simple graph F with |E(F)| >= 1 and delta(F) >= 2 satisfies R'(L(F)) > |E(F)| / 4."
+    - source: "Theorem 1.4(1), Equation (13) (sharpness of 1 / 4 for every delta(F) >= k >= 2)"
+      lean: "Arxiv261204870.isGLB_minDeg_lineGraph_ratios_quarter"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "For every k >= 2, the greatest lower bound of R, H, and R' line-graph ratios over connected simple bipartite graphs with delta(F) >= k equals 1 / 4."
+    - source: "Theorem 1.4(2) (sharp |V(F)| / 4 bound with P_4 equality characterization)"
+      lean: "Arxiv261204870.lineGraph_modifiedRandic_ge_vertex_quarter"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "For every connected simple graph F with |E(F)| >= 2, R'(L(F)) >= |V(F)| / 4, with equality if and only if F is isomorphic to PathFour."
+    - source: "Theorem 1.4(2) (strict 1 / 4 lower bound for trees and connected unicyclic graphs)"
+      lean: "Arxiv261204870.tree_and_unicyclic_lineGraph_gt_quarter"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every finite tree with |E(F)| >= 2 and every finite connected unicyclic simple graph satisfies R'(L(F)) > |E(F)| / 4."
+    - source: "Theorem 1.4(2) (sharpness of 1 / 4 for trees and connected unicyclic graphs)"
+      lean: "Arxiv261204870.isGLB_tree_and_unicyclic_ratios_quarter"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "IsGLB equals 1 / 4 for R, H, and R' line-graph ratios both over trees with |E| >= 2 and over connected unicyclic simple graphs."
+    - source: "Theorem 1.4(3) (necessary structural conditions on counterexamples)"
+      lean: "Arxiv261204870.counterexample_necessary_conditions"
+      module: "Arxiv261204870"
+      status: "exact"
+      note: "Every connected simple graph F with |E(F)| >= 2 and R(L(F)) <= |E(F)| / 4 has delta(F) = 1, |E(F)| >= |V(F)| + 1, and Delta(L(F)) >= 5."
