@@ -327,10 +327,10 @@ theorem lineGraph_isClawFree {V : Type*} [Finite V] (F : SimpleGraph V) :
 
 open Classical in
 private lemma lineGraph_card {V : Type*} [Fintype V] (F : SimpleGraph V) :
-    Fintype.card F.edgeSet = F.edgeFinset.card :=
-  by rw [← Fintype.card_coe]; exact Fintype.card_congr
-    ⟨fun x => ⟨x.1, F.coe_edgeFinset.symm.subset x.2⟩,
-     fun x => ⟨x.1, F.coe_edgeFinset.subset x.2⟩, fun _ => rfl, fun _ => rfl⟩
+    Fintype.card F.edgeSet = F.edgeFinset.card := by
+  rw [← Fintype.card_coe]
+  exact Fintype.card_congr ⟨fun x => ⟨x.1, F.coe_edgeFinset.symm.subset x.2⟩,
+    fun x => ⟨x.1, F.coe_edgeFinset.subset x.2⟩, fun _ => rfl, fun _ => rfl⟩
 
 open Classical in
 private lemma lineGraph_degree_of_adj {V : Type*} [Fintype V] (F : SimpleGraph V)
